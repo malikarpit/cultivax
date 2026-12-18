@@ -174,7 +174,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 # --- Background Tasks ---
 _event_processor_task: Optional[asyncio.Task] = None
 _health_check_task: Optional[asyncio.Task] = None
-_shutdown_event = asyncio.Event()
+_shutdown_event: Optional[asyncio.Event] = None
 HEALTH_CHECK_INTERVAL = 30  # seconds
 
 
@@ -187,7 +187,7 @@ async def start_event_processor():
        previous crash back to 'Created' so they can be re-processed.
     2. Start the async polling loop as a background task.
     """
-    global _event_processor_task
+    global _event_processor_task, _shutdown_event
 
     # Crash recovery
     db = SessionLocal()
@@ -203,11 +203,12 @@ async def start_event_processor():
     # Launch background event processor
     db = SessionLocal()
     dispatcher = DBEventDispatcher(db)
-    _shutdown_event.clear()
+    shutdown_event = asyncio.Event()
+    _shutdown_event = shutdown_event
     _event_processor_task = asyncio.create_task(
         dispatcher.run_processing_loop(
             interval_seconds=5.0,
-            shutdown_event=_shutdown_event,
+            shutdown_event=shutdown_event,
         )
     )
     logger.info("Background event processor task created")
@@ -216,7 +217,7 @@ async def start_event_processor():
     async def _health_polling_loop():
         from app.services.system_health_service import SystemHealthService
 
-        while not _shutdown_event.is_set():
+        while not shutdown_event.is_set():
             try:
                 health_db = SessionLocal()
                 try:
@@ -229,7 +230,7 @@ async def start_event_processor():
                 logger.error(f"Background health check error: {exc}")
             try:
                 await asyncio.wait_for(
-                    _shutdown_event.wait(), timeout=HEALTH_CHECK_INTERVAL
+                    shutdown_event.wait(), timeout=HEALTH_CHECK_INTERVAL
                 )
             except asyncio.TimeoutError:
                 pass  # normal — interval elapsed
@@ -244,9 +245,10 @@ async def start_event_processor():
 @app.on_event("shutdown")
 async def stop_event_processor():
     """Gracefully stop background event processing on shutdown."""
-    global _event_processor_task, _health_check_task
+    global _event_processor_task, _shutdown_event, _health_check_task
 
-    _shutdown_event.set()
+    if _shutdown_event is not None:
+        _shutdown_event.set()
     for task, name in [
         (_event_processor_task, "event processor"),
         (_health_check_task, "health polling"),

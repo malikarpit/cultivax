@@ -21,6 +21,7 @@ const TASK_LABELS: Record<string, { label: string; cadence: string; icon: string
 };
 
 function StatusPill({ status }: { status: string }) {
+  const { t } = useTranslation();
   const base = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider';
   if (status === 'ok' || status === 'Operational')
     return <span className={clsx(base, 'bg-green-500/15 text-green-400 border border-green-500/20')}><CheckCircle className="w-3 h-3" />{status}</span>;
@@ -34,6 +35,7 @@ function StatusPill({ status }: { status: string }) {
 }
 
 function OverdueBadge({ overdue }: { overdue: boolean }) {
+  const { t } = useTranslation();
   if (!overdue) return null;
   return (
     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-500/10 text-red-400 border border-red-500/20 ml-2 animate-pulse">

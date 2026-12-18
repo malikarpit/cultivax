@@ -574,7 +574,7 @@ async def send_otp(
     Send a 6-digit OTP to the registered phone number.
 
     Rate limited: max 5 OTPs per phone per hour.
-    In development mode, the OTP is returned in the response for testing.
+    In development/testing mode, the OTP is returned in the response for testing.
     """
     client_ip = _get_client_ip(request)
 
@@ -653,8 +653,8 @@ async def send_otp(
 
     db.commit()
 
-    # In development, return the OTP for testing
-    debug_otp = otp_plain if settings.APP_ENV == "development" else None
+    # In development/testing, return the OTP for testing (never in production)
+    debug_otp = otp_plain if settings.APP_ENV in ("development", "testing") else None
     if debug_otp:
         logger.info(f"[DEV] OTP for {normalized_phone}: {otp_plain}")
 

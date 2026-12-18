@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 650" width="1180" height="650" role="img" aria-label="CultivaX System Architecture Diagram">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07111a"/>
+      <stop offset="55%" stop-color="#0b1724"/>
+      <stop offset="100%" stop-color="#08131d"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="violetGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2dd4bf"/>
+    </marker>
+    <marker id="arrowSky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 24px; font-weight: 800; fill: #f8fafc; letter-spacing: -0.4px; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .layer-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; }
+    .card-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; font-weight: 700; fill: #f1f5f9; }
+    .card-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11.5px; fill: #94a3b8; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; fill: #cbd5e1; }
+    .pill-text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 600; fill: #e2e8f0; }
+    .edge-label { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: #94a3b8; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1180" height="650" rx="18" fill="url(#bg)"/>
+  <rect width="1180" height="650" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1178" height="648" rx="17" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="36" y="28" width="10" height="38" rx="5" fill="url(#emeraldGrad)"/>
+  <text x="58" y="47" class="title">CultivaX — System Architecture</text>
+  <text x="58" y="66" class="subtitle">Event-driven crop lifecycle intelligence (CTIS), service orchestration (SOE), and offline-first multilingual PWA</text>
+
+  <!-- Top Right Stat Badges -->
+  <rect x="780" y="34" width="116" height="28" rx="14" fill="#0f2922" stroke="#10b981" stroke-opacity="0.55"/>
+  <text x="838" y="52" text-anchor="middle" class="pill-text" fill="#6ee7b7">52 Pages · PWA</text>
+  <rect x="906" y="34" width="118" height="28" rx="14" fill="#0f2238" stroke="#38bdf8" stroke-opacity="0.55"/>
+  <text x="965" y="52" text-anchor="middle" class="pill-text" fill="#7dd3fc">37 v1 Routers</text>
+  <rect x="1034" y="34" width="110" height="28" rx="14" fill="#261c0a" stroke="#f59e0b" stroke-opacity="0.55"/>
+  <text x="1089" y="52" text-anchor="middle" class="pill-text" fill="#fcd34d">51 ORM Models</text>
+
+  <!-- LAYER 1: Client / Edge -->
+  <rect x="36" y="96" width="1108" height="98" rx="14" fill="#0c1d28" stroke="#10b981" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="36" y="96" width="1108" height="4" rx="2" fill="url(#emeraldGrad)"/>
+  <text x="56" y="120" class="layer-tag" fill="#34d399">CLIENT &amp; OFFLINE-FIRST EDGE</text>
+
+  <rect x="56" y="132" width="330" height="48" rx="9" fill="#102530" stroke="#1f3b4d"/>
+  <text x="72" y="153" class="card-title">Next.js 14 App Router (52 Pages)</text>
+  <text x="72" y="170" class="card-sub">Farmer · Provider · Admin portals · MapLibre GL</text>
+
+  <rect x="404" y="132" width="330" height="48" rx="9" fill="#102530" stroke="#1f3b4d"/>
+  <text x="420" y="153" class="card-title">Inline i18n (5 Indian Languages)</text>
+  <text x="420" y="170" class="card-sub">EN · HI · TA · TE · MR — zero CDN dependency</text>
+
+  <rect x="752" y="132" width="372" height="48" rx="9" fill="#102530" stroke="#1f3b4d"/>
+  <text x="768" y="153" class="card-title">Service Worker &amp; Offline Sync Queue</text>
+  <text x="768" y="170" class="card-sub">Auto Idempotency-Key · SWR cache · HttpOnly cookies</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="590" y1="194" x2="590" y2="226" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrowTeal)"/>
+  <rect x="470" y="199" width="240" height="20" rx="10" fill="#0b1724" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="590" y="213" text-anchor="middle" class="edge-label">REST / JSON + Idempotency-Key + JWT Cookie</text>
+
+  <!-- LAYER 2: API Gateway & Middleware -->
+  <rect x="36" y="230" width="1108" height="86" rx="14" fill="#0d1b2e" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2"/>
+  <rect x="36" y="230" width="1108" height="4" rx="2" fill="url(#skyGrad)"/>
+  <text x="56" y="253" class="layer-tag" fill="#38bdf8">FASTAPI GATEWAY · PYTHON 3.11 (37 V1 ROUTERS)</text>
+
+  <rect x="56" y="264" width="250" height="38" rx="8" fill="#11243d" stroke="#1e3a5f"/>
+  <text x="181" y="287" text-anchor="middle" class="mono">Auth / Argon2id · OTP · RBAC</text>
+
+  <rect x="322" y="264" width="250" height="38" rx="8" fill="#11243d" stroke="#1e3a5f"/>
+  <text x="447" y="287" text-anchor="middle" class="mono">Rate Limiter (Redis / Memory)</text>
+
+  <rect x="588" y="264" width="260" height="38" rx="8" fill="#11243d" stroke="#1e3a5f"/>
+  <text x="718" y="287" text-anchor="middle" class="mono">Idempotency &amp; Error Envelope</text>
+
+  <rect x="864" y="264" width="260" height="38" rx="8" fill="#11243d" stroke="#1e3a5f"/>
+  <text x="994" y="287" text-anchor="middle" class="mono">Admin Keyring &amp; Audit Logging</text>
+
+  <!-- Connectors 2 -> 3 -->
+  <line x1="220" y1="316" x2="220" y2="348" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSky)"/>
+  <line x1="590" y1="316" x2="590" y2="348" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSky)"/>
+  <line x1="960" y1="316" x2="960" y2="348" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowSky)"/>
+
+  <!-- LAYER 3: Domain Intelligence Engines -->
+  <!-- CTIS -->
+  <rect x="36" y="352" width="356" height="146" rx="14" fill="#0d221f" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="36" y="352" width="356" height="4" rx="2" fill="url(#emeraldGrad)"/>
+  <text x="54" y="376" class="layer-tag" fill="#34d399">CTIS — CROP TIMELINE INTELLIGENCE</text>
+  <text x="54" y="399" class="card-sub">• Deterministic Replay + Snapshot Checkpoints</text>
+  <text x="54" y="418" class="card-sub">• Stress EMA (0.35 ML · 0.25 Wx · 0.25 Dev · 0.15 Edge)</text>
+  <text x="54" y="437" class="card-sub">• Risk Index (0.70 Weather + 0.30 Farmer + Season)</text>
+  <text x="54" y="456" class="card-sub">• Drift Clamp (7–28d per state, 30d hard cap)</text>
+  <text x="54" y="475" class="card-sub">• Isolated What-If Simulator · Yield Verification</text>
+
+  <!-- SOE -->
+  <rect x="412" y="352" width="356" height="146" rx="14" fill="#17162e" stroke="#a78bfa" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="412" y="352" width="356" height="4" rx="2" fill="url(#violetGrad)"/>
+  <text x="430" y="376" class="layer-tag" fill="#c4b5fd">SOE — SERVICE ORCHESTRATION</text>
+  <text x="430" y="399" class="card-sub">• Marketplace (Equipment, Labor, Providers)</text>
+  <text x="430" y="418" class="card-sub">• 6-Factor Trust Score + 0.98/mo Temporal Decay</text>
+  <text x="430" y="437" class="card-sub">• Exposure Fairness (70% regional cap)</text>
+  <text x="430" y="456" class="card-sub">• 3-Signal Fraud Detection &amp; Anomaly Alerts</text>
+  <text x="430" y="475" class="card-sub">• Disputes, Escalation Policy &amp; Messaging</text>
+
+  <!-- ML & Platform Services -->
+  <rect x="788" y="352" width="356" height="146" rx="14" fill="#21190c" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1.2"/>
+  <rect x="788" y="352" width="356" height="4" rx="2" fill="url(#amberGrad)"/>
+  <text x="806" y="376" class="layer-tag" fill="#fcd34d">ML, NOTIFICATIONS &amp; PLATFORM</text>
+  <text x="806" y="399" class="card-sub">• Risk Predictor + Kill Switch (Rule Fallback)</text>
+  <text x="806" y="418" class="card-sub">• Model Registry &amp; Inference Audit Logs</text>
+  <text x="806" y="437" class="card-sub">• Weather (OpenWeather / Open-Meteo Fallback)</text>
+  <text x="806" y="456" class="card-sub">• SMS / Alerts (Twilio or Stub · Throttled)</text>
+  <text x="806" y="475" class="card-sub">• Gov Schemes Browser · Media (GCS / Local)</text>
+
+  <!-- Connectors 3 -> 4 -->
+  <line x1="220" y1="498" x2="220" y2="528" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="590" y1="498" x2="590" y2="528" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <line x1="960" y1="498" x2="960" y2="528" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowAmber)"/>
+
+  <!-- LAYER 4: Persistence & Async -->
+  <rect x="36" y="532" width="1108" height="88" rx="14" fill="#0d1522" stroke="#334155" stroke-width="1.2"/>
+  <text x="56" y="554" class="layer-tag" fill="#94a3b8">PERSISTENCE, ASYNC EVENT QUEUE &amp; DEPLOYMENT</text>
+
+  <rect x="56" y="566" width="270" height="40" rx="8" fill="#132234" stroke="#2dd4bf" stroke-opacity="0.4"/>
+  <text x="191" y="584" text-anchor="middle" class="card-title" style="font-size:12.5px">PostgreSQL 15</text>
+  <text x="191" y="599" text-anchor="middle" class="mono">51 models · 27 Alembic migrations</text>
+
+  <rect x="342" y="566" width="256" height="40" rx="8" fill="#132234" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="470" y="584" text-anchor="middle" class="card-title" style="font-size:12.5px">DB FIFO Event Queue</text>
+  <text x="470" y="599" text-anchor="middle" class="mono">FOR UPDATE SKIP LOCKED · DLQ</text>
+
+  <rect x="614" y="566" width="242" height="40" rx="8" fill="#132234" stroke="#f59e0b" stroke-opacity="0.4"/>
+  <text x="735" y="584" text-anchor="middle" class="card-title" style="font-size:12.5px">Redis 7 (Optional)</text>
+  <text x="735" y="599" text-anchor="middle" class="mono">Rate limits · Idempotency cache</text>
+
+  <rect x="872" y="566" width="252" height="40" rx="8" fill="#132234" stroke="#a78bfa" stroke-opacity="0.4"/>
+  <text x="998" y="584" text-anchor="middle" class="card-title" style="font-size:12.5px">Docker · GCP Cloud Run</text>
+  <text x="998" y="599" text-anchor="middle" class="mono">Cloud SQL · GCS signed URLs</text>
+
+  <!-- Footer -->
+  <text x="590" y="637" text-anchor="middle" class="edge-label">CultivaX v1.0.0 · Head migration 4504e00c64f6 · Faculty of Technology, Delhi University (MIT License)</text>
+</svg>

@@ -14,6 +14,7 @@ import { useApi } from '@/hooks/useApi';
 import { useTranslation } from 'react-i18next';
 
 function ReviewSubmissionContent() {
+  const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const providerId = searchParams.get('provider') || '';

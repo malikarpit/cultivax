@@ -50,6 +50,7 @@ function SLACountdown({ deadline }: { deadline: string }) {
 }
 
 function DisputeCard({ dispute }: { dispute: Dispute }) {
+  const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const cfg = STATUS_CONFIG[dispute.status] ?? STATUS_CONFIG.open;
 
@@ -90,6 +91,7 @@ function DisputeCard({ dispute }: { dispute: Dispute }) {
 }
 
 function OpenDisputeForm({ onSuccess }: { onSuccess: () => void }) {
+  const { t } = useTranslation();
   const [category, setCategory] = useState('quality');
   const [description, setDescription] = useState('');
   const [respondentId, setRespondentId] = useState('');

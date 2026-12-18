@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CultivaX — Interactive Engineering &amp; Agritech Lab</title>
+  <meta name="description" content="Interactive CTIS crop stress/risk simulator, SOE provider trust calculator, architecture explorer, and quick-start guide for CultivaX." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>CultivaX</span>
+        <span class="badge-ver">v1.0.0</span>
+      </a>
+      <nav class="nav">
+        <a href="#architecture">Architecture</a>
+        <a href="#ctis-lab">CTIS Simulator</a>
+        <a href="#soe-lab">SOE Trust Lab</a>
+        <a href="#scorecard">CI Scorecard</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="https://github.com/malikarpit/cultivax" target="_blank" rel="noreferrer" class="nav-cta">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Open-Source Agritech · FastAPI · Next.js 14 · PostgreSQL 15</div>
+          <h1>Adaptive Crop Lifecycle Intelligence &amp; Service Orchestration</h1>
+          <p class="lead">
+            CultivaX combines a deterministic <strong>Crop Timeline Intelligence System (CTIS)</strong>,
+            a fraud-aware <strong>Service Orchestration Ecosystem (SOE)</strong>, and an offline-first
+            <strong>5-language PWA</strong> so farmers get stage-accurate recommendations even on low connectivity.
+          </p>
+          <div class="cta-row">
+            <a href="#ctis-lab" class="btn btn-primary">Launch CTIS Simulator</a>
+            <a href="#soe-lab" class="btn btn-ghost">Try SOE Trust Lab</a>
+            <a href="https://github.com/malikarpit/cultivax/releases/tag/v1.0.0" target="_blank" rel="noreferrer" class="btn btn-ghost">Release Notes ↗</a>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="stat-pages">52</div>
+            <div class="stat-label">Next.js 14 Pages</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">37</div>
+            <div class="stat-label">FastAPI v1 Routers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">51</div>
+            <div class="stat-label">SQLAlchemy Models</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">27</div>
+            <div class="stat-label">Alembic Migrations</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">5</div>
+            <div class="stat-label">Offline Languages</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-tests">516</div>
+            <div class="stat-label">Pytest Passing</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>System Architecture</h2>
+          <p>Three-role web PWA backed by FastAPI middleware, deterministic CTIS/SOE engines, a DB-backed <code>SKIP LOCKED</code> event queue, and PostgreSQL 15.</p>
+        </div>
+        <figure class="svg-frame">
+          <img src="assets/cultivax_architecture.svg" alt="CultivaX System Architecture Diagram" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section id="ctis-lab" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Interactive CTIS Stress, Drift &amp; Risk Simulator</h2>
+          <p>
+            Runs the exact formulas from <code>stress_engine.py</code>, <code>drift_enforcer.py</code>,
+            and <code>risk_calculator.py</code> directly in your browser.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="panel">
+            <h3>Signal Inputs</h3>
+            <div class="control">
+              <label for="ctis-state">Crop Lifecycle State</label>
+              <select id="ctis-state">
+                <option value="Created">Created (max drift: 7d)</option>
+                <option value="Active" selected>Active (max drift: 14d)</option>
+                <option value="Delayed">Delayed (max drift: 21d)</option>
+                <option value="AtRisk">AtRisk (max drift: 28d)</option>
+                <option value="ReadyToHarvest">ReadyToHarvest (max drift: 14d)</option>
+              </select>
+            </div>
+            <div class="control">
+              <label for="ctis-ml">Backend ML Risk Signal <span class="val" id="ctis-ml-val">0.45</span></label>
+              <input id="ctis-ml" type="range" min="0" max="1" step="0.01" value="0.45" />
+            </div>
+            <div class="control">
+              <label for="ctis-weather">Weather Risk Signal <span class="val" id="ctis-weather-val">0.60</span></label>
+              <input id="ctis-weather" type="range" min="0" max="1" step="0.01" value="0.60" />
+            </div>
+            <div class="control">
+              <label for="ctis-dev">Timeline Deviation Penalty <span class="val" id="ctis-dev-val">0.35</span></label>
+              <input id="ctis-dev" type="range" min="0" max="1" step="0.01" value="0.35" />
+            </div>
+            <div class="control">
+              <label for="ctis-edge">Edge / Media Signal <span class="val" id="ctis-edge-val">0.20</span></label>
+              <input id="ctis-edge" type="range" min="0" max="1" step="0.01" value="0.20" />
+            </div>
+            <div class="control">
+              <label for="ctis-prev">Previous Stress Score <span class="val" id="ctis-prev-val">0.32</span></label>
+              <input id="ctis-prev" type="range" min="0" max="1" step="0.01" value="0.32" />
+            </div>
+            <div class="control">
+              <label for="ctis-conf">ML Confidence Scalar <span class="val" id="ctis-conf-val">0.90</span></label>
+              <input id="ctis-conf" type="range" min="0" max="1" step="0.01" value="0.90" />
+            </div>
+            <div class="control">
+              <label for="ctis-season">Seasonal Window Adjustment <span class="val" id="ctis-season-val">0.05</span></label>
+              <input id="ctis-season" type="range" min="0" max="0.20" step="0.01" value="0.05" />
+            </div>
+            <div class="control">
+              <label for="ctis-offset">Proposed Stage Offset (days) <span class="val" id="ctis-offset-val">+10d</span></label>
+              <input id="ctis-offset" type="range" min="-35" max="35" step="1" value="10" />
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Live Engine Outputs</h3>
+            <div class="output-row">
+              <div class="kpi">
+                <div class="kpi-label">New Stress (EMA α=0.30)</div>
+                <div class="kpi-num" id="out-stress">0.000</div>
+                <div class="kpi-sub" id="out-stress-clamp">Within ±0.15 daily jump limit</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Composite Risk Index</div>
+                <div class="kpi-num" id="out-risk">0.000</div>
+                <div class="risk-pill" id="out-risk-badge">Moderate</div>
+              </div>
+            </div>
+
+            <div class="bars">
+              <div class="bar-item">
+                <span>ML (w = 0.35)</span>
+                <div class="bar-track"><div class="bar-fill teal" id="bar-ml"></div></div>
+                <code id="num-ml">0.000</code>
+              </div>
+              <div class="bar-item">
+                <span>Weather (w = 0.25)</span>
+                <div class="bar-track"><div class="bar-fill sky" id="bar-weather"></div></div>
+                <code id="num-weather">0.000</code>
+              </div>
+              <div class="bar-item">
+                <span>Deviation (w = 0.25)</span>
+                <div class="bar-track"><div class="bar-fill amber" id="bar-dev"></div></div>
+                <code id="num-dev">0.000</code>
+              </div>
+              <div class="bar-item">
+                <span>Edge / Media (w = 0.15)</span>
+                <div class="bar-track"><div class="bar-fill violet" id="bar-edge"></div></div>
+                <code id="num-edge">0.000</code>
+              </div>
+            </div>
+
+            <div class="drift-box" id="drift-box">
+              <div class="drift-head">
+                <strong>Drift Enforcer Output</strong>
+                <span class="badge-small" id="drift-status">Unclamped</span>
+              </div>
+              <p class="drift-detail" id="drift-detail"></p>
+            </div>
+
+            <div class="advisory-box">
+              <strong>Advisory Preview</strong>
+              <p id="ctis-advisory"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="soe-lab" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>SOE Provider Trust Score Calculator</h2>
+          <p>
+            Exact 6-factor weighted trust formula from <code>backend/app/services/soe/trust_engine.py</code>
+            with monthly inactivity decay (<code>0.98^months</code>).
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <div class="panel">
+            <h3>Provider Metrics</h3>
+            <div class="control">
+              <label for="soe-comp">Completion Ratio (w₁ = 0.25) <span class="val" id="soe-comp-val">0.92</span></label>
+              <input id="soe-comp" type="range" min="0" max="1" step="0.01" value="0.92" />
+            </div>
+            <div class="control">
+              <label for="soe-cpr">Complaint Ratio CPR (w₂ = 0.20 × (1 − CPR)) <span class="val" id="soe-cpr-val">0.04</span></label>
+              <input id="soe-cpr" type="range" min="0" max="1" step="0.01" value="0.04" />
+            </div>
+            <div class="control">
+              <label for="soe-rating">Average Rating (w₃ = 0.25 × r/5) <span class="val" id="soe-rating-val">4.5 ★</span></label>
+              <input id="soe-rating" type="range" min="1" max="5" step="0.1" value="4.5" />
+            </div>
+            <div class="control">
+              <label for="soe-cons">Completion Consistency (w₅ = 0.15) <span class="val" id="soe-cons-val">0.85</span></label>
+              <input id="soe-cons" type="range" min="0" max="1" step="0.01" value="0.85" />
+            </div>
+            <div class="control">
+              <label for="soe-esc">Active Escalation Ratio (w₆ = −0.10) <span class="val" id="soe-esc-val">0.00</span></label>
+              <input id="soe-esc" type="range" min="0" max="1" step="0.01" value="0.00" />
+            </div>
+            <div class="control">
+              <label for="soe-months">Inactive Months (0.98ⁿ decay) <span class="val" id="soe-months-val">1 mo</span></label>
+              <input id="soe-months" type="range" min="0" max="24" step="1" value="1" />
+            </div>
+            <div class="control checkbox-row">
+              <label class="checkbox-label">
+                <input id="soe-verified" type="checkbox" checked />
+                <span>Verified Provider (+0.05 bonus)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Trust Score &amp; Exposure Tier</h3>
+            <div class="output-row">
+              <div class="kpi">
+                <div class="kpi-label">Decayed Trust Score</div>
+                <div class="kpi-num" id="out-trust">0.000</div>
+                <div class="kpi-sub" id="out-trust-raw">Raw pre-decay: 0.000</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-label">Marketplace Tier</div>
+                <div class="kpi-num" id="out-trust-tier">Gold</div>
+                <div class="kpi-sub" id="out-decay-mult">Decay factor: ×0.980</div>
+              </div>
+            </div>
+
+            <div class="meter-wrap">
+              <div class="meter-track">
+                <div class="meter-fill" id="trust-meter"></div>
+              </div>
+              <div class="meter-labels">
+                <span>0.00</span>
+                <span>0.40 Probation</span>
+                <span>0.65 Standard</span>
+                <span>0.80 Trusted</span>
+                <span>1.00</span>
+              </div>
+            </div>
+
+            <div class="formula-box">
+              <code>raw = 0.25·CR + 0.20·(1−CPR) + 0.25·(R/5) + 0.05·V + 0.15·C − 0.10·E</code><br />
+              <code>trust = clamp(raw, 0, 1) × 0.98^months_inactive</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="scorecard" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>CI &amp; Verification Scorecard</h2>
+          <p>Empirical verification executed on GitHub Actions with live PostgreSQL 15, Redis 7, Node 20 Next.js 14 production build, and Bandit SAST.</p>
+        </div>
+        <figure class="svg-frame">
+          <img src="assets/cultivax_ci_scorecard.svg" alt="CultivaX Verification and Engineering Scorecard" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Quick Start</h2>
+          <p>Boot the full stack with Docker Compose or run the backend and Next.js 14 frontend independently.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="docker">Docker Compose</button>
+          <button class="tab" data-tab="backend">Backend &amp; Pytest</button>
+          <button class="tab" data-tab="frontend">Frontend Next.js 14</button>
+        </div>
+        <div class="code-card">
+          <button class="copy-btn" id="copy-btn">Copy</button>
+          <pre><code id="code-block"></code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CultivaX</strong> — Team Software Engineering Project, Faculty of Technology, Delhi University.<br />
+        <span>Contributors: Arpit · Shivam Yadav · Ravi Patel · Ayush Kumar Meena · Prince</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/malikarpit/cultivax" target="_blank" rel="noreferrer">Repository</a>
+        <a href="https://github.com/malikarpit/cultivax/blob/main/LICENSE" target="_blank" rel="noreferrer">MIT License</a>
+        <a href="https://github.com/malikarpit/cultivax/blob/main/SECURITY.md" target="_blank" rel="noreferrer">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

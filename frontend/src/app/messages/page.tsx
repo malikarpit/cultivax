@@ -33,7 +33,7 @@ export default function MessagesPage() {
   const fetchConversations = useCallback(async () => {
     try {
       setLoading(true);
-      const data = await apiGet('/api/v1/messages/conversations');
+      const data = await apiGet<Conversation[]>('/api/v1/messages/conversations');
       setConversations(data);
       setError(null);
     } catch (err: unknown) {

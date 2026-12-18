@@ -75,6 +75,7 @@ export default function MLModelsAdminPage() {
 }
 
 function RegistryTab() {
+  const { t } = useTranslation();
   const api = useApi();
   const { data: models, loading, refetch } = useFetch('/api/v1/ml/models?active_only=false');
 
@@ -167,6 +168,7 @@ function RegistryTab() {
 }
 
 function FeedbackTab() {
+  const { t } = useTranslation();
   const { data: feedback, loading } = useFetch('/api/v1/ml/feedback');
   if (loading) return <LoadingBlock text="Loading field feedback..." />
 
@@ -217,6 +219,7 @@ function FeedbackTab() {
 }
 
 function TrainingTab() {
+  const { t } = useTranslation();
   const { data: audits, loading } = useFetch('/api/v1/ml/training-audits');
   if (loading) return <LoadingBlock text="Fetching training lineage..." />
 
@@ -237,16 +240,16 @@ function TrainingTab() {
               </tr>
             </thead>
             <tbody className="divide-y divide-m3-outline-variant/10">
-              {audits?.map((t: any) => (
-                 <tr key={t.id} className="hover:bg-m3-surface-container-lowest/50">
-                    <td className="p-4 font-mono text-xs">{t.model_id}</td>
-                    <td className="p-4 font-bold text-cultivax-primary">{t.dataset_size.toLocaleString()} samples</td>
+              {audits?.map((audit: any) => (
+                 <tr key={audit.id} className="hover:bg-m3-surface-container-lowest/50">
+                    <td className="p-4 font-mono text-xs">{audit.model_id}</td>
+                    <td className="p-4 font-bold text-cultivax-primary">{audit.dataset_size.toLocaleString()} samples</td>
                     <td className="p-4 font-mono">
-                      <span className="text-green-400">ACC: {t.accuracy?.toFixed(3) || 'N/A'}</span> <br/>
-                      <span className="text-red-400 text-xs">LOSS: {t.loss?.toFixed(3) || 'N/A'}</span>
+                      <span className="text-green-400">ACC: {audit.accuracy?.toFixed(3) || 'N/A'}</span> <br/>
+                      <span className="text-red-400 text-xs">LOSS: {audit.loss?.toFixed(3) || 'N/A'}</span>
                     </td>
                     <td className="p-4 flex items-center gap-2 text-xs text-m3-on-surface-variant font-mono">
-                       {new Date(t.created_at).toLocaleString()}
+                       {new Date(audit.created_at).toLocaleString()}
                     </td>
                  </tr>
               ))}
