@@ -11,14 +11,16 @@ env/
 dist/
 build/
 
-# Environment
+# Environment & Secrets
 .env
 .env.local
 .env.*.local
+!.env.example
 
-# IDE
+# IDE & AI Tooling
 .vscode/
 .idea/
+.agents/
 *.swp
 *.swo
 *~
@@ -36,7 +38,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Docker
+# Logs
 *.log
 
 # Database
@@ -46,22 +48,17 @@ yarn-error.log*
 # Alembic
 alembic/versions/__pycache__/
 
-# Coverage
+# Coverage & Testing
 htmlcov/
 .coverage
 .coverage.*
-
-# Testing
 .pytest_cache/
-
-# Documentation build artifacts
-*.resolved
-
-# Misc
-*.pyc
 .mypy_cache/
 
-# Large Media Files and User Uploads
+# Documentation build artifacts & personal academic drafts
+*.resolved
+*.pdf
+*.docx
 *.mp4
 *.mov
 *.avi
@@ -69,8 +66,24 @@ htmlcov/
 backend/uploads/media/*
 !backend/uploads/media/.gitkeep
 
-# Working documents
+# Local working documents, viva prep & scratch scripts
 working docs/
 extra/
 trash/
 tests_sandbox/
+se_report/
+se_report_workspace/
+ARPIT_VIVA_PREP_*.md
+CTIS_CODE_LEVEL_EXPLANATION.md
+CULTIVAX_MASTER_NARRATIVE.md
+CULTIVAX_USER_EXPLANATION.md
+CULTIVAX_VIDEO_REFERENCE_DOCUMENT.md
+NOTEBOOKLM_VIDEO_PROMPT_AND_GUIDE.md
+REPLAY_ENGINE_EXPLANATION.md
+docs/CULTIVAX_VIDEO_REFERENCE_DOCUMENT.md
+generate_docx.js
+generate_narrative.py
+
+# Ensure GitHub Pages site HTML/assets are never ignored
+!site/
+!site/**

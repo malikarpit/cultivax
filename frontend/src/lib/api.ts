@@ -10,9 +10,32 @@
  * - Automatic 401 handling triggers token refresh
  */
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-
 import type { SimulationRequest, SimulationResponse, YieldRecord } from '@/lib/types';
+
+export function getApiUrl(): string {
+  const envUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+  // If we are executing in the browser, allow dynamic override for local network access
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost' && envUrl.includes('localhost')) {
+    return `${window.location.protocol}//${window.location.hostname}:8000`;
+  }
+  return envUrl;
+}
+
+/**
+ * Generate a UUID v4. Uses the Web Crypto API when available (secure contexts:
+ * HTTPS or localhost). Falls back to Math.random in non-secure HTTP contexts
+ * (e.g. local-network IP access) so the app never throws.
+ */
+function generateUUID(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  // RFC4122 v4 compliant fallback
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
 
 interface ApiOptions {
   method?: string;
@@ -36,7 +59,7 @@ export class ApiError extends Error {
 
 function makeApiError(input: unknown, code: ApiErrorCode, status?: number): ApiError {
   const fallbackMessage = code === 'network'
-    ? 'Unable to reach backend. Verify http://localhost:8000 is running and CORS allows http://localhost:3000.'
+    ? `Unable to reach backend. Verify ${getApiUrl()} is running.`
     : 'Request failed';
 
   const message = input instanceof Error
@@ -77,12 +100,12 @@ export async function api<T = any>(
   // Auto-generate Idempotency-Key for all mutating requests (POST/PUT/PATCH)
   // This satisfies the backend middleware requirement and prevents double-submissions
   if (['POST', 'PUT', 'PATCH'].includes(method) && !headers['Idempotency-Key']) {
-    headers['Idempotency-Key'] = crypto.randomUUID();
+    headers['Idempotency-Key'] = generateUUID();
   }
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}${endpoint}`, {
+    response = await fetch(`${getApiUrl()}${endpoint}`, {
       method,
       headers,
       credentials: 'include',
@@ -97,10 +120,10 @@ export async function api<T = any>(
     const refreshed = await attemptTokenRefresh();
     if (refreshed) {
       // Retry the original request with a fresh idempotency key
-      const retryHeaders = { ...headers, 'Idempotency-Key': crypto.randomUUID() };
+      const retryHeaders = { ...headers, 'Idempotency-Key': generateUUID() };
       let retryResponse: Response;
       try {
-        retryResponse = await fetch(`${API_URL}${endpoint}`, {
+        retryResponse = await fetch(`${getApiUrl()}${endpoint}`, {
           method,
           headers: retryHeaders,
           credentials: 'include',
@@ -165,7 +188,7 @@ async function attemptTokenRefresh(): Promise<boolean> {
 
   refreshPromise = (async () => {
     try {
-      const response = await fetch(`${API_URL}/api/v1/auth/refresh`, {
+      const response = await fetch(`${getApiUrl()}/api/v1/auth/refresh`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

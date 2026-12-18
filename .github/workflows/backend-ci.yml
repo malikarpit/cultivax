@@ -1,0 +1,75 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+  workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: ./backend
+
+jobs:
+  migrations-and-pytest:
+    name: Alembic Migrations & Pytest (Postgres 15 · Python 3.11)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: cultivax_user
+          POSTGRES_PASSWORD: cultivax_pass
+          POSTGRES_DB: cultivax_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cultivax_user -d cultivax_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql://cultivax_user:cultivax_pass@localhost:5432/cultivax_test
+      TEST_DATABASE_URL: postgresql://cultivax_user:cultivax_pass@localhost:5432/cultivax_test
+      REDIS_URL: redis://localhost:6379/0
+      SECRET_KEY: ci-test-secret-key-not-for-production
+      APP_ENV: testing
+      TESTING: "1"
+      SMS_PROVIDER: stub
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Verify Alembic migration chain (single head + clean upgrade)
+        run: |
+          alembic heads
+          alembic upgrade head
+
+      - name: Run full pytest suite against PostgreSQL 15
+        run: pytest tests/ -q --tb=short

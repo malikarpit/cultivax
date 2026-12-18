@@ -17,7 +17,7 @@ import sqlalchemy as sa
 from sqlalchemy.dialects.postgresql import UUID, JSONB
 
 revision = "gap_closure_100pct"
-down_revision = None  # Alembic auto-resolves; safe for standalone run
+down_revision = "dcc0e430a10a"
 branch_labels = None
 depends_on = None
 

@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { getApiUrl } from '@/lib/api';
 
 interface ApiOptions {
   method?: string;
@@ -61,7 +62,7 @@ export function useApi<T = any>(): UseApiReturn<T> {
 
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}${url}`,
+        `${getApiUrl()}${url}`,
         {
           method,
           credentials: 'include',

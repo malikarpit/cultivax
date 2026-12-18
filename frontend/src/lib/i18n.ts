@@ -20,9 +20,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import HttpBackend from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-
+import { getApiUrl } from '@/lib/api';
 i18n
   .use(HttpBackend)
   .use(LanguageDetector)
@@ -38,7 +36,7 @@ i18n
     },
 
     backend: {
-      loadPath: `${API_URL}/api/v1/translations/{{lng}}`,
+      loadPath: `${getApiUrl()}/api/v1/translations/{{lng}}`,
       // Transform API response — our backend returns { locale, strings: { ... } }
       parse: (data: string) => {
         try {

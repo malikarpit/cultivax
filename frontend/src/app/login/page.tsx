@@ -21,6 +21,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import Footer from '@/components/Footer';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/context/AuthContext';
+import { getApiUrl } from '@/lib/api';
 
 type AuthTab = 'password' | 'otp';
 
@@ -85,7 +86,7 @@ export default function LoginPage() {
 
       let msg = rawMessage || 'Sign in failed. Please try again.';
       if (code === 'network' || /failed to fetch|network request failed|load failed/i.test(rawMessage)) {
-        msg = 'Unable to reach server. Please ensure backend is running on http://localhost:8000.';
+        msg = `Unable to reach server. Please ensure backend is running on ${getApiUrl()}.`;
       } else if (status === 401 || /invalid phone number or password/i.test(rawMessage)) {
         msg = 'Invalid phone number or password';
       }
@@ -113,7 +114,7 @@ export default function LoginPage() {
     } catch (err: any) {
       const rawMessage = typeof err?.message === 'string' ? err.message : '';
       if (err?.code === 'network' || /failed to fetch|network request failed|load failed/i.test(rawMessage)) {
-        setError('Unable to reach server. Please ensure backend is running on http://localhost:8000.');
+        setError(`Unable to reach server. Please ensure backend is running on ${getApiUrl()}.`);
       } else {
         setError(rawMessage || 'Failed to send OTP');
       }
@@ -134,7 +135,7 @@ export default function LoginPage() {
     } catch (err: any) {
       const rawMessage = typeof err?.message === 'string' ? err.message : '';
       if (err?.code === 'network' || /failed to fetch|network request failed|load failed/i.test(rawMessage)) {
-        setError('Unable to reach server. Please ensure backend is running on http://localhost:8000.');
+        setError(`Unable to reach server. Please ensure backend is running on ${getApiUrl()}.`);
       } else {
         setError(rawMessage || 'Invalid OTP');
       }

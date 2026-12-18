@@ -7,11 +7,11 @@
 
 | Member | GitHub ID | Role Focus | Share |
 |--------|-----------|-----------|-------|
-| **Arpit** | `malikarpit40@gmail.com` | Core backend, DB, Event System, Replay Engine, Deployment, some Frontend | **40%** |
-| **Ayush Kumar Meena** | `Ayushmeena7027@gmail.com` | Authentication, User Management, Admin APIs, Testing | **15%** |
-| **Ravi Patel** | `ravipatel7570849190@gmail.com` | SOE Module (Providers, Trust Score, Marketplace) | **15%** |
-| **Prince** | `princenagar2904@gmail.com` | Frontend (Next.js pages, components, UI/UX) | **15%** |
-| **Shivam Yadav** | `Shivam1535ly@gmail.com` | ML Module, Media Handling, Workers, Testing | **15%** |
+| **Arpit** | `@malikarpit` | Core backend, DB, Event System, Replay Engine, Deployment, some Frontend | **40%** |
+| **Ayush Kumar Meena** | *(email redacted)* | Authentication, User Management, Admin APIs, Testing | **15%** |
+| **Ravi Patel** | *(email redacted)* | SOE Module (Providers, Trust Score, Marketplace) | **15%** |
+| **Prince** | *(email redacted)* | Frontend (Next.js pages, components, UI/UX) | **15%** |
+| **Shivam Yadav** | *(email redacted)* | ML Module, Media Handling, Workers, Testing | **15%** |
 
 ## Tech Stack (Google Cloud)
 - **Backend:** Python 3.11 + FastAPI
