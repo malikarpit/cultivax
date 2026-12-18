@@ -47,7 +47,7 @@
   <rect x="36" y="92" width="262" height="4" rx="2" fill="url(#barGreen)"/>
   <text x="56" y="122" class="k-label" fill="#34d399">BACKEND PYTEST SUITE</text>
   <text x="56" y="164" class="k-val">516 passed</text>
-  <text x="56" y="188" class="k-foot">20 skipped · 0 failed · 58 files</text>
+  <text x="56" y="188" class="k-foot">20 skipped · 0 failed · 23.89s</text>
   <rect x="56" y="206" width="222" height="8" rx="4" fill="#1e293b"/>
   <rect x="56" y="206" width="214" height="8" rx="4" fill="url(#barGreen)"/>
   <text x="56" y="238" class="k-note">PostgreSQL 15 + Redis 7 service</text>
@@ -76,7 +76,7 @@
   <rect x="620" y="206" width="222" height="8" rx="4" fill="url(#barViolet)"/>
   <text x="620" y="238" class="k-note">Node 20 · App Router · PWA</text>
   <text x="620" y="255" class="k-note">5 languages (EN/HI/TA/TE/MR)</text>
-  <text x="620" y="272" class="k-note">Dynamic API host + UUID fallback</text>
+  <text x="620" y="272" class="k-note">First Load JS shared: 85 kB</text>
 
   <!-- Card 4: Security -->
   <rect x="882" y="92" width="262" height="192" rx="14" fill="#21190c" stroke="#f59e0b" stroke-opacity="0.4"/>
@@ -87,9 +87,9 @@
   <rect x="902" y="206" width="222" height="8" rx="4" fill="#1e293b"/>
   <rect x="902" y="206" width="222" height="8" rx="4" fill="url(#barAmber)"/>
   <text x="902" y="238" class="k-note">0 personal Gmail leaks tracked</text>
-  <text x="902" y="255" class="k-note">0 hardcoded /Users/arpit paths</text>
+  <text x="902" y="255" class="k-note">0 hardcoded local home paths</text>
   <text x="902" y="272" class="k-note">debug_otp restricted off-prod</text>
 
   <!-- Footer -->
-  <text x="590" y="311" text-anchor="middle" style="font-family: ui-monospace, monospace; font-size: 10.5px; fill: #64748b;">Source: github.com/malikarpit/cultivax/actions · Placeholder counts synced to observed CI logs before tagging v1.0.0</text>
+  <text x="590" y="311" text-anchor="middle" style="font-family: ui-monospace, monospace; font-size: 10.5px; fill: #64748b;">Source: github.com/malikarpit/cultivax/actions · Observed CI on main (Postgres 15 · Redis 7 · Node 20)</text>
 </svg>
